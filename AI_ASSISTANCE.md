@@ -1,25 +1,29 @@
-# AI assistance and review
+# Contributions and AI assistance
 
-Codex assisted with implementation, tests, experiments, documentation and presentation drafting on November 9, 2026. Claude was used for an independent design critique in the Claude desktop app: [private conversation retained locally] . A separate Codex review also checked circuit ranges and approximation assumptions. These are AI reviews, not a security audit.
+This was Alex Hess's individual project. AI involvement identifies assistance, not sole ownership of the project or absence of Alex's work. Alex worked with Codex and Claude as described below.
 
-Claude's useful recommendations included committing to coordinates and segment flags, checking integer ranges and square-root hints, preserving segment gaps, avoiding exact-distance disclosure, and explicitly separating data authenticity from computation correctness. We checked these recommendations and implemented salted Poseidon binding, range constraints, conservative chord calculations and negative tests. We did not treat every suggestion as correct: equality at the distance threshold should pass for the exact statement, and witness hints can be constrained indirectly.
+| Project component | Alex's contribution and assistance |
+| --- | --- |
+| Project idea, motivation and goals | Alex proposed and directed the project. |
+| Initial system design | Alex worked with Claude on an initial design critique and with Codex as the prototype evolved. |
+| Implementation | Alex worked with Codex; Codex generated substantial circuit and supporting code. |
+| Personal recording | Alex recorded the walk using Runkeeper and exported the GPX file. |
+| Testing | Alex worked with Codex on test goals, examining outcomes and explaining the limitations; Codex generated test scripts and executed automated checks. |
+| Experiments and evaluation | Alex worked with Codex on recording-size and sampling experiments, interpreting results and presenting them; Codex generated experiment scripts and ran the measured workloads. |
+| Report writing | Alex worked with Codex on preparation, review and revision; Codex generated draft prose and typesetting. |
+| Abstract, introduction, model and definitions | Alex worked with Codex on explaining the problem and scope; retained generated prose is attributed in the report. |
+| Construction, security analysis, evaluation and related work | Alex worked with Codex on the technical explanations and interpretation; Codex supplied generated drafts and technical assistance. |
+| Conclusion, AI-use and code-availability statements | Alex worked with Codex on wording and revision; generated prose is disclosed. |
+| Presentation slides | Alex worked with Codex on content and revisions, practiced the explanations and delivered the presentation; Codex generated slide materials and speaker-note drafts. |
 
-Alex should review the source and be able to explain it before presenting. Describe this as AI-assisted work started today, not weeks of independently authored implementation. Follow the course's citation and quotation requirements for any AI material included in submitted writing.
+## Scope of tool assistance
 
-## December 1 extension
-Codex generated the checked latitude/longitude conversion, linked-chunk construction, new tests and benchmark scripts, accuracy analysis, reproduction notes and report draft. It inspected the current Canvas requirements and allowed AI-use policy. Claude's review was the earlier November review; no new Claude audit of this extension is claimed. Alex reported no additional professor feedback. Personal review, conclusions about learning and the description of independently completed work must come from Alex; do not assume they have occurred.
+In November, Alex worked with Claude on an initial design critique addressing commitments, integer ranges, recording gaps, privacy and the distinction between computation correctness and data authenticity. Alex worked with Codex on the initial prototype.
 
-## December 2 extension
-Codex implemented an Ed25519 recording-attestation prototype, separate authenticated verifier, 17 verification tests and ceremony handoff documentation. The signer is simulated on the same machine; no sensor or hardware integration, independent setup ceremony or additional Claude audit occurred. Alex must review this extension and its trust assumptions before presenting it.
+In December, Alex worked with Codex on checked geographic conversion, linked chunks, the simulated recorder extension, the 2,000-point limit, sampling experiments, automated tests and benchmarks, the personal-recording evaluation, and the report and presentation. Codex generated substantial code, scripts, documentation, report prose and presentation materials during this work. The scripts ran actual local measurements; they did not authenticate physical travel.
 
-## December 3 extension
-Codex generated the explicit same-trace downsampling experiment, sampling tests, measured-run orchestration and revised report/outline prose. Alex selected the ZK correctness-versus-physical-authenticity distinction as the course concept understood best. No additional personal code review or independently authored implementation is inferred from that answer.
+## Boundaries
 
-## 2,000-point extension
-At Alex's request, Codex extended the outer input/chunk limits, added shared limit configuration and boundary tests, and ran the larger benchmark. The 16-slot circuit and setup keys are unchanged. No independent sensor authentication, deployment ceremony or external audit is inferred from this change.
+This disclosure does not claim that Alex independently wrote the generated implementation or prose, nor that AI alone supplied the project idea, personal recording, learning or presentation. The final report explicitly quotes and cites retained generated prose to follow the course policy. Alex remains responsible for understanding and checking submitted claims.
 
-## Final presentation drafting
-Codex created a 15-slide final deck and time targets using the supplied private-ML presentation as a visual reference. It generated editable diagrams, tables, a sampling chart and AI-assisted speaker scripts. The target is 14 minutes; no personal rehearsal is claimed. Alex must review, understand and apply the course rules to retained AI-generated prose before presenting.
-
-## December 8 personal recording and December 10 report
-Alex recorded and exported the Runkeeper walk, requested evaluation and presentation updates, and practiced explaining the construction and limitations. Codex generated the walk experiment and test scripts, ran the measurements, prepared result screenshots and slides, and updated the final paper and reproduction package. The report marks retained AI-assisted narrative as quotations and cites the tools. No independent circuit audit or independently authored implementation is claimed. The personal GPX, salts, private witnesses and signing material are withheld.
+Claude's initial critique and Codex's checks were AI-assisted reviews, not an independent security audit. The recorder remains simulated and the cryptographic setup is for development. Personal GPS coordinates, salts, witnesses, private signing material and private conversation links are excluded from the distribution.
