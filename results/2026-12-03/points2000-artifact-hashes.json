@@ -1,0 +1,15 @@
+{
+  "zk/gps/limits.json": "a901b46b51e93ededc60563f575f461691785767e9c96bc5641dfb2c4d8d5f74",
+  "zk/gps/limits.py": "61bdc83825e35f93ef5cdeade8f8c338d88c04c32f94bbeece038100a8c6a5cc",
+  "zk/gps/limits.mjs": "9549f1136621d681ad73f0b464e75a71a6d9e515f5c0288d1fb3bdef05dfa198",
+  "zk/gps/prepare_chunks.py": "7a0359b0672c8564e59076f938fac0fce4711600e93204e9c38ef5ceed1624e9",
+  "zk/gps/benchmark.mjs": "a09f3917ba4b3be835e6578ccc2e51a12511e16f6cb8435db3c72bc9535bc0cb",
+  "zk/gps/verify-packet.mjs": "4d2adb7414bcb8214dd7930d893300e20fa1ce40d17339fa9ab551b71a2bce6a",
+  "zk/gps/attestation.mjs": "d4a0ca1bd40827b003f783697b483b7950fe4a92e823c3e670c86a79f1268250",
+  "zk/gps/gps16.circom": "3452b513c1bd5a3d21a6bbdca8d39ad3ff655d1b5e467e96d6befa4222e32a76",
+  "zk/gps/build/16/gps16.r1cs": "7bf70d11a4ef4f1566b3cd68d23606017f567b651c097ce6a7869c971c15c9f7",
+  "zk/gps/build/16/development.zkey": "b0d30e46b8f30bdf756278bf96fc2d1ea6a9d10f88ba43cd6b6d94cbfa831745",
+  "verifier_bundle_gps/verification_key.json": "f01c89484ce92c4ddbf198e443b224dd6bba47d2776bb68461940241c5ded8a0",
+  "samples/synthetic_6km_2000points.gpx": "a526c7bb537084b534bcbadc662f1717d2636b64b2c46e85cac699a876d6f378",
+  "zk/gps/build/16/activity2000.json": "cae965362b9e0cb29a1ccba5a04011db92709ccc73ca151464cb94787f680c8f"
+}

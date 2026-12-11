@@ -1,0 +1,80 @@
+{
+  "date": "2026-12-02T06:02:46.883Z",
+  "cases": [
+    {
+      "name": "changed_latitude_same_commitment",
+      "rejected": true,
+      "kind": "witness constraint assertion"
+    },
+    {
+      "name": "changed_longitude_same_commitment",
+      "rejected": true,
+      "kind": "witness constraint assertion"
+    },
+    {
+      "name": "changed_segment_flag_same_commitment",
+      "rejected": true,
+      "kind": "witness constraint assertion"
+    },
+    {
+      "name": "larger_sqrt_hint",
+      "rejected": true,
+      "kind": "witness constraint assertion"
+    },
+    {
+      "name": "smaller_sqrt_hint",
+      "rejected": true,
+      "kind": "witness constraint assertion"
+    },
+    {
+      "name": "invalid_latitude_recommitted",
+      "rejected": true,
+      "kind": "witness constraint assertion"
+    },
+    {
+      "name": "invalid_longitude_recommitted",
+      "rejected": true,
+      "kind": "witness constraint assertion"
+    },
+    {
+      "name": "negative_coordinate_recommitted",
+      "rejected": true,
+      "kind": "witness constraint assertion"
+    },
+    {
+      "name": "non_boolean_segment_recommitted",
+      "rejected": true,
+      "kind": "witness constraint assertion"
+    },
+    {
+      "name": "missing_first_segment_recommitted",
+      "rejected": true,
+      "kind": "witness constraint assertion"
+    },
+    {
+      "name": "threshold_above_lower_bound",
+      "rejected": true,
+      "kind": "witness constraint assertion"
+    },
+    {
+      "name": "oversized_threshold",
+      "rejected": true,
+      "kind": "witness constraint assertion"
+    },
+    {
+      "name": "3km_at_5km_goal",
+      "rejected": true,
+      "kind": "witness constraint assertion"
+    },
+    {
+      "name": "altered_internal_conversion:main.xyz[0].xyz[0]",
+      "rejected": true,
+      "kind": "R1CS witness validation"
+    },
+    {
+      "name": "altered_internal_conversion:main.xyz[0].lt.sine",
+      "rejected": true,
+      "kind": "R1CS witness validation"
+    }
+  ]
+}

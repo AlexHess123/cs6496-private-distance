@@ -1,0 +1,23 @@
+Measurements use an Apple M3 Pro, macOS arm64 and Node v24.22.3. Circom 2.2.3, circomlib 2.0.5 and snarkjs 0.7.6 are pinned. Each workload has three sequential trials in one process; the first trial is retained. Initialization, compilation and development setup are excluded. Commitment, witness, proving and verification times are recorded separately. Proving time below is the sum over all chunk proofs. Verification checks every proof and packet link.
+
+\begin{table}[t]\centering\caption{Verified six-kilometre synthetic traces claiming five kilometres. Median of three trials.}\label{tab:performance}
+
+\begin{tabular}{rrrrr}\toprule Points & Proofs & Prove (s) & Verify (ms) & Packet (KiB)\\\midrule
+
+16 & 1 & 1.71 & 11.1 & 1.21 \\
+
+100 & 7 & 12.57 & 55.9 & 7.07 \\
+
+500 & 34 & 57.79 & 261.8 & 33.39 \\
+
+1,000 & 67 & 113.63 & 506.9 & 65.50 \\
+
+\bottomrule\end{tabular}\end{table}
+
+The public upstream GPX fixture contains 296 points in seven segments. Its original spherical reference is 4575.01 metres and its conservative lower value is 4562.06 metres. A one-kilometre goal uses 20 proofs; median proving time is 36.53 seconds and median verification is 156.8 milliseconds. Its provenance is pinned to the upstream commit~\cite{gpxpy}. This example is not an authenticated physical recording.
+
+The reusable 16-slot circuit has 83,828 total R1CS constraints and four public inputs. A separately compiled 100-slot monolithic circuit has 513,824 constraints; its proof performance was not measured. The selected composition avoids constructing larger proving keys at the cost of more proofs and public boundary metadata. This comparison concerns compiled constraint counts only.
+
+For the six-kilometre meridian, the lower-bound shortfall grows from 0.61 metres at 16 samples to 39.97 metres at 1,000 samples. The per-edge safety subtraction explains most of this loss; denser sampling does not monotonically improve this conservative bound. Three-kilometre inputs fail a five-kilometre claim, while the synthetic six-kilometre inputs pass.
+
+

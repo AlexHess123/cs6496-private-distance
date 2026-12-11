@@ -1,0 +1,28 @@
+test,stage,expected,observed,passed,elapsedMs
+prepare_claim_500m,preparation only,accept,accept,True,
+prepare_claim_1000m,preparation only,accept,accept,True,
+prepare_claim_1191.3m,preparation only,accept,accept,True,
+prepare_claim_1191.31m,preparation only,reject,reject,True,
+prepare_claim_1200m,preparation only,reject,reject,True,
+prepare_claim_1609.34m,preparation only,reject,reject,True,
+complete 1 km proof packet,public proof verification,accept,accept,True,159.362667
+change chunk threshold and matching total,public proof verification,reject,reject,True,8.052665999999988
+change trace commitment,public proof verification,reject,reject,True,7.597332999999992
+change shared endpoint hash,public proof verification,reject,reject,True,7.843000000000018
+reorder chunks,public proof verification,reject,reject,True,7.2994580000000155
+remove a chunk while keeping goal,public proof verification,reject,reject,True,30.312208999999996
+corrupt proof element A,public proof verification,reject,reject,True,3.034917000000007
+wrong verification-key digest,public proof verification,reject,reject,True,0.07541700000001583
+wrong independently pinned manifest,activity identity check,reject,reject,True,0.025958000000002812
+force unsupported threshold past preparer,circuit witness generation,reject,reject,True,222.44874999999996
+matching recorder approval,authenticated proof verification,accept,accept,True,37.75158299999998
+unknown recorder key,authenticated proof verification,reject,reject,True,0.21862499999997453
+different verifier challenge,authenticated proof verification,reject,reject,True,0.016083999999978005
+expired recorder approval,authenticated proof verification,reject,reject,True,0.01024999999992815
+altered approved commitment,authenticated proof verification,reject,reject,True,0.11162500000000364
+repeat valid approval before expiry,documented limitation: no replay store,accept,accept,True,36.86308399999996
+independent reverification walk-1km,saved packet verification,accept,accept,True,36.55783299999996
+independent reverification walk-stride1,saved packet verification,accept,accept,True,36.03387500000008
+independent reverification walk-stride2,saved packet verification,accept,accept,True,21.307667000000038
+independent reverification walk-stride5,saved packet verification,accept,accept,True,7.410750000000007
+independent reverification walk-stride10,saved packet verification,accept,accept,True,7.362082999999984

@@ -1,0 +1,17 @@
+\begin{table*}[t]
+\centering\caption{Same-trace sampling: three sequential trials per variant. Loss compares sampled spherical distance with the full E7 source trace; the conservative lower bound additionally includes conversion, chord and per-edge deductions.}
+\label{tab:sampling}
+\begin{tabular}{llrrrrrr}\toprule
+Trace & Stride & Points & Proofs & Sampling loss (m) & Lower bound (m) & Prove (s) & Verify (ms)\\\midrule
+Synthetic circle & 1 & 1000 & 67 & 0.00 & 6238.38 & 123.18 & 497.4\\
+Synthetic circle & 5 & 201 & 14 & 0.25 & 6273.95 & 24.90 & 107.8\\
+Synthetic circle & 10 & 101 & 7 & 1.02 & 6277.65 & 12.51 & 56.1\\
+Public GPX & 1 & 296 & 20 & 0.00 & 4562.06 & 35.38 & 153.0\\
+Public GPX & 5 & 69 & 5 & 281.51 & 4290.75 & 8.98 & 39.9\\
+Public GPX & 10 & 41 & 3 & 392.31 & 4181.19 & 5.74 & 26.0\\
+\bottomrule\end{tabular}
+\end{table*}
+The same 1,000-point synthetic circle and 296-point public GPX source are each resampled with strides 1, 5 and 10. Sampling is by point index independently within each original segment; both endpoints are always retained. No timestamp interval or physical ground truth is inferred. Every variant proves the same goal within its trace family (5 km for the circle, 1 km for the public fixture). All 18 activity packets verified. These are separate December 3 runs, not reused December 1 timings.
+For the synthetic circle, retaining 101 points reduced median proving time from 123.18 to 12.51 seconds, while reducing the sampled distance by only 1.02 metres (0.016\%). Fewer edges also reduce the accumulated safety deduction: its conservative lower bound rises from 6238.38 to 6277.65 metres. This is less conservatism, not a claim that the athlete travelled farther.
+The public fixture behaves differently. Retaining 41 points lowers median proving time from 35.38 to 5.74 seconds but removes 392.31 metres (8.58\%) from the sampled distance. This loss dominates the smaller per-edge deduction. A smooth synthetic route therefore cannot establish safe downsampling for an arbitrary recording.
+\begin{figure*}[t]\centering\includegraphics[width=\textwidth]{downsampling-performance.pdf}\caption{Same-trace sampling costs and distance loss. Timing points show three-trial medians with min--max whiskers; distance loss is relative to the full sampled E7 reference, not physical accuracy.}\label{fig:sampling}\end{figure*}

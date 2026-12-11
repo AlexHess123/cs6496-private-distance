@@ -1,0 +1,6 @@
+{
+  "checks": 17,
+  "passed": true,
+  "policy": "prototype signer, synthetic trace; no sensor authentication",
+  "privateKeyPersisted": false
+}

@@ -1,0 +1,17 @@
+{
+  "points": 2000,
+  "proofs": 134,
+  "trials": 3,
+  "goal_m": 5000,
+  "reference_m": 5999.99999998623,
+  "conservative_lower_m": 5920.03,
+  "prove_median_s": 231.92110801000007,
+  "prove_min_s": 230.14867466899952,
+  "prove_max_s": 232.13188249599986,
+  "witness_median_s": 9.166388790000463,
+  "verify_median_ms": 998.3289999999979,
+  "packet_median_bytes": 133864,
+  "packet_median_kib": 130.7265625,
+  "cpu": "Apple M3 Pro",
+  "node": "v24.22.3"
+}

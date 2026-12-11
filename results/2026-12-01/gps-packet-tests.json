@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-11T01:27:29.394Z",
+  "validPacketVerified": true,
+  "cases": [
+    {
+      "name": "changed_threshold_invalid_proof",
+      "rejected": true
+    },
+    {
+      "name": "changed_commitment_invalid_proof",
+      "rejected": true
+    },
+    {
+      "name": "changed_boundary_invalid_proof",
+      "rejected": true
+    },
+    {
+      "name": "disconnected_reordered_chunks",
+      "rejected": true
+    },
+    {
+      "name": "removed_chunk_same_goal",
+      "rejected": true
+    },
+    {
+      "name": "modified_aggregate_goal",
+      "rejected": true
+    },
+    {
+      "name": "invalid_key_digest",
+      "rejected": true
+    },
+    {
+      "name": "malformed_proof",
+      "rejected": true
+    },
+    {
+      "name": "noncanonical_public_input",
+      "rejected": true
+    },
+    {
+      "name": "public_field_alias_rejected",
+      "rejected": true
+    },
+    {
+      "name": "oversized_public_field_rejected",
+      "rejected": true
+    },
+    {
+      "name": "valid_prefix_does_not_match_expected_activity",
+      "rejected": true
+    }
+  ],
+  "documentedBoundary": "A valid different prefix verifies only when original expected manifest is not required; this is existence of submitted data, not authenticated activity identity."
+}

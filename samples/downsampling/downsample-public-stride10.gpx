@@ -1,0 +1,63 @@
+<?xml version='1.0' encoding='utf-8'?>
+<gpx version="1.1" creator="CS6496 explicit sampling experiment" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata>
+    <desc>Derived sampling fixture; no physical recording authenticity asserted. Sampling stride is by index, not seconds.</desc>
+  </metadata>
+  <trk>
+    <trkseg>
+      <trkpt lat="45.772175035" lon="14.357659249" />
+      <trkpt lat="45.771403983" lon="14.357416760" />
+      <trkpt lat="45.770663023" lon="14.356960701" />
+      <trkpt lat="45.770110404" lon="14.356067609" />
+      <trkpt lat="45.769272381" lon="14.356455440" />
+      <trkpt lat="45.768726217" lon="14.356617630" />
+      <trkpt lat="45.768031105" lon="14.356269529" />
+      <trkpt lat="45.767154777" lon="14.355754713" />
+      <trkpt lat="45.766348019" lon="14.355553379" />
+      <trkpt lat="45.765891457" lon="14.356643446" />
+      <trkpt lat="45.766090443" lon="14.357788749" />
+      <trkpt lat="45.766049288" lon="14.358915780" />
+      <trkpt lat="45.766533092" lon="14.359962847" />
+      <trkpt lat="45.766840708" lon="14.360630047" />
+      <trkpt lat="45.767986178" lon="14.359995034" />
+      <trkpt lat="45.768925622" lon="14.359449288" />
+      <trkpt lat="45.769914687" lon="14.358929778" />
+      <trkpt lat="45.771614201" lon="14.357968373" />
+      <trkpt lat="45.771826180" lon="14.357857900" />
+    </trkseg>
+    <trkseg>
+      <trkpt lat="45.771829281" lon="14.357537627" />
+      <trkpt lat="45.770953204" lon="14.358345978" />
+      <trkpt lat="45.769447898" lon="14.359171093" />
+      <trkpt lat="45.767732793" lon="14.360125121" />
+      <trkpt lat="45.766264368" lon="14.360928023" />
+      <trkpt lat="45.764826788" lon="14.361722460" />
+      <trkpt lat="45.764730563" lon="14.361772332" />
+    </trkseg>
+    <trkseg>
+      <trkpt lat="45.744161373" lon="14.366770713" />
+      <trkpt lat="45.744275115" lon="14.367124261" />
+    </trkseg>
+    <trkseg>
+      <trkpt lat="45.756222848" lon="14.362483202" />
+      <trkpt lat="45.761877364" lon="14.361265982" />
+      <trkpt lat="45.764526129" lon="14.362022365" />
+      <trkpt lat="45.766063454" lon="14.361364972" />
+      <trkpt lat="45.764977410" lon="14.361781888" />
+      <trkpt lat="45.764569882" lon="14.362011300" />
+    </trkseg>
+    <trkseg>
+      <trkpt lat="45.791063569" lon="14.304568944" />
+      <trkpt lat="45.790786548" lon="14.304461237" />
+    </trkseg>
+    <trkseg>
+      <trkpt lat="45.790793588" lon="14.304350847" />
+      <trkpt lat="45.791038508" lon="14.304463919" />
+    </trkseg>
+    <trkseg>
+      <trkpt lat="45.791205810" lon="14.304538183" />
+      <trkpt lat="45.791611411" lon="14.305528589" />
+      <trkpt lat="45.790873384" lon="14.304442042" />
+    </trkseg>
+  </trk>
+</gpx>

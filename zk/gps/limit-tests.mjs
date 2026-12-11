@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import {MAX_INPUT_POINTS,MAX_CHUNKS,CHUNK_CAPACITY} from './limits.mjs';
+import {verifyPacket} from './verify-packet.mjs';
+import {issueRecording} from './attestation.mjs';
+assert.equal(MAX_INPUT_POINTS,2000);assert.equal(MAX_CHUNKS,134);assert.equal(CHUNK_CAPACITY,16);
+const key=JSON.parse(await fs.readFile('verifier_bundle_gps/verification_key.json'));
+const packet=JSON.parse(await fs.readFile('verifier_bundle_gps/points16-packet.json'));
+assert(await verifyPacket(packet,key,packet.manifestDigest),'Existing small packet must still verify');
+assert.equal(await verifyPacket({...packet,chunks:Array(MAX_CHUNKS+1).fill(null)},key),false,'Oversized packet must fail safely');
+await assert.rejects(issueRecording({chunks:Array(MAX_CHUNKS+1).fill(null)},null),/Invalid recording length/);
+console.log('Shared 2000-point/134-chunk limits and rejection checks passed');process.exit(0);

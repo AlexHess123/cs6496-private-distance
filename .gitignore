@@ -1,0 +1,10 @@
+node_modules/
+__pycache__/
+zk/build/
+.DS_Store
+zk/gps/build/
+
+.venv-analysis/
+
+# Personal GPS recordings, salts, witnesses and local demo packets
+private-runkeeper/

@@ -1,0 +1,94 @@
+{
+  "source": "User-supplied Runkeeper outdoor recording; sensor authenticity not established",
+  "source_sha256": "968afadb5ba18a4a56354ce3aa5b659125a496892899007ad3b65de35192b431",
+  "points": 62,
+  "duration_seconds": 840,
+  "reference_e7_spherical_m": 1194.0358534035408,
+  "rows": [
+    {
+      "name": "walk-stride1",
+      "stride": 1,
+      "points": 62,
+      "proofs": 5,
+      "sampled_distance_m": 1194.0358534035408,
+      "sampling_loss_m": 0.0,
+      "conservative_m": 1191.3,
+      "goal_m": 100
+    },
+    {
+      "name": "walk-stride2",
+      "stride": 2,
+      "points": 32,
+      "proofs": 3,
+      "sampled_distance_m": 880.6191293810977,
+      "sampling_loss_m": 313.4167240224432,
+      "conservative_m": 879.22,
+      "goal_m": 100
+    },
+    {
+      "name": "walk-stride5",
+      "stride": 5,
+      "points": 14,
+      "proofs": 1,
+      "sampled_distance_m": 456.1384142557923,
+      "sampling_loss_m": 737.8974391477485,
+      "conservative_m": 455.54,
+      "goal_m": 100
+    },
+    {
+      "name": "walk-stride10",
+      "stride": 10,
+      "points": 8,
+      "proofs": 1,
+      "sampled_distance_m": 398.63545679739684,
+      "sampling_loss_m": 795.400396606144,
+      "conservative_m": 398.3,
+      "goal_m": 100
+    }
+  ],
+  "preparation_checks": [
+    {
+      "test": "prepare_claim_500m",
+      "stage": "preparation only",
+      "expected": "accept",
+      "observed": "accept",
+      "passed": true
+    },
+    {
+      "test": "prepare_claim_1000m",
+      "stage": "preparation only",
+      "expected": "accept",
+      "observed": "accept",
+      "passed": true
+    },
+    {
+      "test": "prepare_claim_1191.3m",
+      "stage": "preparation only",
+      "expected": "accept",
+      "observed": "accept",
+      "passed": true
+    },
+    {
+      "test": "prepare_claim_1191.31m",
+      "stage": "preparation only",
+      "expected": "reject",
+      "observed": "reject",
+      "passed": true
+    },
+    {
+      "test": "prepare_claim_1200m",
+      "stage": "preparation only",
+      "expected": "reject",
+      "observed": "reject",
+      "passed": true
+    },
+    {
+      "test": "prepare_claim_1609.34m",
+      "stage": "preparation only",
+      "expected": "reject",
+      "observed": "reject",
+      "passed": true
+    }
+  ],
+  "privacy": "No coordinates, timestamps, salts, commitments or activity identifiers in this summary; raw inputs and packets retained locally outside source package"
+}

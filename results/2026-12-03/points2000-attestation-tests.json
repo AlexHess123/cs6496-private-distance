@@ -1,0 +1,43 @@
+{
+  "checks": [
+    {
+      "name": "Full 134-proof packet and signed source commitments",
+      "passed": true
+    },
+    {
+      "name": "Unknown signing key",
+      "passed": true
+    },
+    {
+      "name": "Wrong expected activity",
+      "passed": true
+    },
+    {
+      "name": "Wrong verifier challenge",
+      "passed": true
+    },
+    {
+      "name": "Goal above the proved claim",
+      "passed": true
+    },
+    {
+      "name": "Changed signed expiry",
+      "passed": true
+    },
+    {
+      "name": "Missing last chunk",
+      "passed": true
+    },
+    {
+      "name": "Changed final commitment",
+      "passed": true
+    },
+    {
+      "name": "Reordered chunks",
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "scope": "Simulated signer over synthetic source samples; private witness salt reused locally only; no sensor authenticity",
+  "privateSigningKeySaved": false
+}

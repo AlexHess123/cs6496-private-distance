@@ -1,0 +1,19 @@
+{
+  "format": "private-distance-recording-attestation-v1",
+  "activityId": "demo-recording-001",
+  "audience": "cs6496-demo-verifier",
+  "challenge": "4dcf55b1bc6e802c671dc86b81c20ac6",
+  "issuedAt": 1796330067,
+  "expiresAt": 1796333667,
+  "recordingPolicy": "prototype-signer-no-sensor-authentication",
+  "keySha256": "95748305db58f04d39d86661ede45f785eb788f38e926b03088239041a45c062",
+  "capacity": 16,
+  "recording": [
+    [
+      "17273562224369581400934038922537311897233927159825863371500395281298981876504",
+      "20535201894114487236911828504613172149800329005854838642256996738007280358970",
+      "20318433149232279030344078894147614495379029187666742118448098203327736257382"
+    ]
+  ],
+  "signature": "mhdTPSFwJce7xbosf9M2vKU2Opp4VtfeSvbavuNfmWhFzDHFK3rSSFH//xmHzvlQ0Yh/EsKd8PrJEkSnJQWDBw=="
+}

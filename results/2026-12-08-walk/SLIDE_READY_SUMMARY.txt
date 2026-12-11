@@ -1,0 +1,29 @@
+REAL WALK: PRIVATE DISTANCE VERIFICATION
+62 recorded points over 14 minutes; 5 linked proofs.
+Reference: full E7 spherical recording = 1194.04 m.
+Conservative counted distance = 1,191.30 m. Not physical ground truth.
+
+1 km CLAIM: all three generated proof packets verified.
+Median proving: 9.18 seconds.
+Median verification: 38.9 milliseconds.
+Compact JSON packet: 5.11 KiB.
+Three sequential trials on Apple M3 Pro. Proving excludes setup, initialization, witness preparation and signing.
+
+TESTS: 27 expected outcomes observed (6 preparation checks + 21 integration checks).
+Unsupported 1.2 km and 1 mile claims rejected by preparation; boundary tested at 1,191.30 m / 1,191.31 m.
+Separately forcing an unsupported threshold into a witness failed circuit constraints.
+Altered claims/commitments, reordered/missing chunks and corrupt proof rejected.
+Recorder tests accepted a matching approval and rejected unknown key, wrong challenge, expired or altered approval.
+IMPORTANT: repeated valid approval before expiry ACCEPTED, confirming missing replay protection.
+
+DOWNSAMPLING: same 100 m goal for all sampling variants, three sequential trials each.
+Every  1 point(s): 62 points, 5 proofs, 9.452 s proving, 1194.04 m sampled distance, 0.00 m loss (0.00%).
+Every  2 point(s): 32 points, 3 proofs, 5.456 s proving, 880.62 m sampled distance, 313.42 m loss (26.25%).
+Every  5 point(s): 14 points, 1 proofs, 1.844 s proving, 456.14 m sampled distance, 737.90 m loss (61.80%).
+Every 10 point(s):  8 points, 1 proofs, 1.925 s proving, 398.64 m sampled distance, 795.40 m loss (66.61%).
+
+SPEAKING CUE
+I tested the prototype on a GPS recording from my own walk. All three one-kilometre proof packets verified. Unsupported claims and tampered packets were rejected. Downsampling made proving faster, but lost substantial recorded distance on this trace. The recorder remains simulated, and replay protection remains unfinished.
+
+LIMITS
+One user-reported walk, one device export and one laptop. Three repeats describe this workload only. No sensor authentication, physical-travel guarantee or deployment security claim. Do not show the raw GPX, private input JSON or salt files in the presentation. All packets remain local; only aggregate results appear here.

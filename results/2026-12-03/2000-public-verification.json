@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-03T21:17:59.645Z",
+  "packets": [
+    {
+      "name": "points16",
+      "verified": true,
+      "proofs": 1,
+      "publicSignalCount": 4,
+      "manifestDigest": "9ca9fc26a1099944fdca404e8915b8ae2f911898717851ca62b848a9774944ff"
+    },
+    {
+      "name": "points100",
+      "verified": true,
+      "proofs": 7,
+      "publicSignalCount": 28,
+      "manifestDigest": "51637594dce65cf690e03fab885a101c95123f97d0034a43a1adbc47d14a55ef"
+    },
+    {
+      "name": "points500",
+      "verified": true,
+      "proofs": 34,
+      "publicSignalCount": 136,
+      "manifestDigest": "ed8334fe30f058a3f3b8d20f9f890c662407410601f1d7acb1b6378554e3e279"
+    },
+    {
+      "name": "points1000",
+      "verified": true,
+      "proofs": 67,
+      "publicSignalCount": 268,
+      "manifestDigest": "ac8f5172c30a9f4c12edab03ca22fb6ea1f2fda5bd53260c6e9c4163d0435345"
+    },
+    {
+      "name": "points2000",
+      "verified": true,
+      "proofs": 134,
+      "publicSignalCount": 536,
+      "manifestDigest": "62ca1fcce6600e5000fe7c4952912c2ca6267194f2a1d949e3cc1e97fe2f1840"
+    },
+    {
+      "name": "public-gpx",
+      "verified": true,
+      "proofs": 20,
+      "publicSignalCount": 80,
+      "manifestDigest": "d891b92c7f912d3e7c551cbd6ddb546808f60462e4ea1abd535b20ddd1a5ce25"
+    }
+  ]
+}

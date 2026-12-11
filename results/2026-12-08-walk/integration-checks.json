@@ -1,0 +1,177 @@
+{
+  "date": "2026-12-09T01:23:41.397Z",
+  "checks": 21,
+  "allPassed": true,
+  "cases": [
+    {
+      "test": "complete 1 km proof packet",
+      "stage": "public proof verification",
+      "expected": "accept",
+      "observed": "accept",
+      "passed": true,
+      "elapsedMs": 157.015458
+    },
+    {
+      "test": "change chunk threshold and matching total",
+      "stage": "public proof verification",
+      "expected": "reject",
+      "observed": "reject",
+      "passed": true,
+      "elapsedMs": 7.566750000000013
+    },
+    {
+      "test": "change trace commitment",
+      "stage": "public proof verification",
+      "expected": "reject",
+      "observed": "reject",
+      "passed": true,
+      "elapsedMs": 7.235292000000015
+    },
+    {
+      "test": "change shared endpoint hash",
+      "stage": "public proof verification",
+      "expected": "reject",
+      "observed": "reject",
+      "passed": true,
+      "elapsedMs": 7.446374999999989
+    },
+    {
+      "test": "reorder chunks",
+      "stage": "public proof verification",
+      "expected": "reject",
+      "observed": "reject",
+      "passed": true,
+      "elapsedMs": 7.3412910000000124
+    },
+    {
+      "test": "remove a chunk while keeping goal",
+      "stage": "public proof verification",
+      "expected": "reject",
+      "observed": "reject",
+      "passed": true,
+      "elapsedMs": 29.87929200000002
+    },
+    {
+      "test": "corrupt proof element A",
+      "stage": "public proof verification",
+      "expected": "reject",
+      "observed": "reject",
+      "passed": true,
+      "elapsedMs": 3.122332999999969
+    },
+    {
+      "test": "wrong verification-key digest",
+      "stage": "public proof verification",
+      "expected": "reject",
+      "observed": "reject",
+      "passed": true,
+      "elapsedMs": 0.0660829999999919
+    },
+    {
+      "test": "wrong independently pinned manifest",
+      "stage": "activity identity check",
+      "expected": "reject",
+      "observed": "reject",
+      "passed": true,
+      "elapsedMs": 0.027791999999976724
+    },
+    {
+      "test": "force unsupported threshold past preparer",
+      "stage": "circuit witness generation",
+      "expected": "reject",
+      "observed": "reject",
+      "passed": true,
+      "elapsedMs": 215.81708300000003
+    },
+    {
+      "test": "matching recorder approval",
+      "stage": "authenticated proof verification",
+      "expected": "accept",
+      "observed": "accept",
+      "passed": true,
+      "elapsedMs": 36.55991599999993
+    },
+    {
+      "test": "unknown recorder key",
+      "stage": "authenticated proof verification",
+      "expected": "reject",
+      "observed": "reject",
+      "passed": true,
+      "elapsedMs": 0.2213329999999587
+    },
+    {
+      "test": "different verifier challenge",
+      "stage": "authenticated proof verification",
+      "expected": "reject",
+      "observed": "reject",
+      "passed": true,
+      "elapsedMs": 0.016958999999928892
+    },
+    {
+      "test": "expired recorder approval",
+      "stage": "authenticated proof verification",
+      "expected": "reject",
+      "observed": "reject",
+      "passed": true,
+      "elapsedMs": 0.009584000000018023
+    },
+    {
+      "test": "altered approved commitment",
+      "stage": "authenticated proof verification",
+      "expected": "reject",
+      "observed": "reject",
+      "passed": true,
+      "elapsedMs": 0.11141599999996288
+    },
+    {
+      "test": "repeat valid approval before expiry",
+      "stage": "documented limitation: no replay store",
+      "expected": "accept",
+      "observed": "accept",
+      "passed": true,
+      "elapsedMs": 36.87625000000003
+    },
+    {
+      "test": "independent reverification walk-1km",
+      "stage": "saved packet verification",
+      "expected": "accept",
+      "observed": "accept",
+      "passed": true,
+      "elapsedMs": 36.57129199999997
+    },
+    {
+      "test": "independent reverification walk-stride1",
+      "stage": "saved packet verification",
+      "expected": "accept",
+      "observed": "accept",
+      "passed": true,
+      "elapsedMs": 35.93391699999995
+    },
+    {
+      "test": "independent reverification walk-stride2",
+      "stage": "saved packet verification",
+      "expected": "accept",
+      "observed": "accept",
+      "passed": true,
+      "elapsedMs": 21.76629200000002
+    },
+    {
+      "test": "independent reverification walk-stride5",
+      "stage": "saved packet verification",
+      "expected": "accept",
+      "observed": "accept",
+      "passed": true,
+      "elapsedMs": 7.426959000000011
+    },
+    {
+      "test": "independent reverification walk-stride10",
+      "stage": "saved packet verification",
+      "expected": "accept",
+      "observed": "accept",
+      "passed": true,
+      "elapsedMs": 7.383624999999938
+    }
+  ],
+  "recorder": "Simulated local signer; no sensor authentication. Repeated acceptance before expiry is an explicitly demonstrated limitation.",
+  "privateSigningKeyPersisted": false
+}

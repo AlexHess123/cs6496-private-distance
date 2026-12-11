@@ -1,0 +1,100 @@
+{
+  "date": "2026-12-02T06:20:11.192Z",
+  "label": "GPS conversion checked in circuit; linked 16-slot Groth16 proofs; single-party development setup",
+  "node": "v24.22.3",
+  "cpu": "Apple M3 Pro",
+  "platform": "darwin",
+  "arch": "arm64",
+  "totalMemoryBytes": 19327352832,
+  "trialCount": 3,
+  "trialPolicy": "Sequential in one process; no warm-up discarded; loaded calculator/Poseidon initialization and setup excluded; first trial retained",
+  "statistics": {
+    "commitmentMs": {
+      "n": 3,
+      "min": 97.63624800001708,
+      "median": 97.86850099994626,
+      "max": 98.84991099999905,
+      "mean": 98.11821999998746,
+      "sampleStddev": 0.6442159215802543
+    },
+    "witnessMs": {
+      "n": 3,
+      "min": 2346.3880400001217,
+      "median": 2348.737125999949,
+      "max": 2391.6316269999907,
+      "mean": 2362.2522643333537,
+      "sampleStddev": 25.470370320864554
+    },
+    "proveMs": {
+      "n": 3,
+      "min": 57475.86749999995,
+      "median": 57788.863164999944,
+      "max": 57829.536622999985,
+      "mean": 57698.08909599996,
+      "sampleStddev": 193.52108630072883
+    },
+    "verifyMs": {
+      "n": 3,
+      "min": 258.05637499998556,
+      "median": 261.83924999999,
+      "max": 262.8130420000016,
+      "mean": 260.9028889999924,
+      "sampleStddev": 2.5127771845107456
+    },
+    "packetJsonBytes": {
+      "n": 3,
+      "min": 34178,
+      "median": 34187,
+      "max": 34191,
+      "mean": 34185.333333333336,
+      "sampleStddev": 6.6583281184793925
+    },
+    "proofJsonBytesTotal": {
+      "n": 3,
+      "min": 24574,
+      "median": 24576,
+      "max": 24590,
+      "mean": 24580,
+      "sampleStddev": 8.717797887081348
+    }
+  },
+  "trials": [
+    {
+      "run": 0,
+      "commitmentMs": 98.84991099999905,
+      "witnessMs": 2391.6316269999907,
+      "proveMs": 57829.536622999985,
+      "verifyMs": 262.8130420000016,
+      "verified": true,
+      "chunks": 34,
+      "packetJsonBytes": 34187,
+      "proofJsonBytesTotal": 24590
+    },
+    {
+      "run": 1,
+      "commitmentMs": 97.63624800001708,
+      "witnessMs": 2348.737125999949,
+      "proveMs": 57475.86749999995,
+      "verifyMs": 261.83924999999,
+      "verified": true,
+      "chunks": 34,
+      "packetJsonBytes": 34178,
+      "proofJsonBytesTotal": 24576
+    },
+    {
+      "run": 2,
+      "commitmentMs": 97.86850099994626,
+      "witnessMs": 2346.3880400001217,
+      "proveMs": 57788.863164999944,
+      "verifyMs": 258.05637499998556,
+      "verified": true,
+      "chunks": 34,
+      "packetJsonBytes": 34191,
+      "proofJsonBytesTotal": 24574
+    }
+  ],
+  "sourceInput": "zk/gps/build/16/activity500.json",
+  "privateDataExcludedFromPacket": true,
+  "processMaxRssKiB": 2275936,
+  "memoryCaveat": "Lifetime high-water RSS of this Node process, not per-proof incremental memory; not used as a scaling memory benchmark"
+}

@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='utf-8'?>
+<gpx version="1.1" creator="CS6496 synthetic test generator" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata>
+    <desc>SYNTHETIC TEST DATA. Not a recorded human activity.</desc>
+  </metadata>
+  <trk>
+    <name>synthetic_segment_gap (synthetic)</name>
+    <trkseg>
+      <trkpt lat="0.000000000000" lon="0.000000000000">
+        <time>2026-11-09T00:00:00Z</time>
+      </trkpt>
+      <trkpt lat="0.001000000000" lon="0.000000000000">
+        <time>2026-11-09T00:00:01Z</time>
+      </trkpt>
+    </trkseg>
+    <trkseg>
+      <trkpt lat="40.000000000000" lon="40.000000000000">
+        <time>2026-11-09T00:00:02Z</time>
+      </trkpt>
+      <trkpt lat="40.001000000000" lon="40.000000000000">
+        <time>2026-11-09T00:00:03Z</time>
+      </trkpt>
+    </trkseg>
+  </trk>
+</gpx>

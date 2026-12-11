@@ -1,0 +1,26 @@
+{
+  "zk/gps/gps16.circom": {
+    "sha256": "3452b513c1bd5a3d21a6bbdca8d39ad3ff655d1b5e467e96d6befa4222e32a76",
+    "bytes": 5717
+  },
+  "zk/gps/build/16/gps16.r1cs": {
+    "sha256": "7bf70d11a4ef4f1566b3cd68d23606017f567b651c097ce6a7869c971c15c9f7",
+    "bytes": 13178356
+  },
+  "zk/gps/build/16/gps16_js/gps16.wasm": {
+    "sha256": "0cd3d9bf35ce06295c3391ca0824fd9ba091979767c0c1308d2e73def81e9170",
+    "bytes": 2856635
+  },
+  "zk/gps/build/16/development.zkey": {
+    "sha256": "b0d30e46b8f30bdf756278bf96fc2d1ea6a9d10f88ba43cd6b6d94cbfa831745",
+    "bytes": 44108712
+  },
+  "zk/gps/build/16/verification_key.json": {
+    "sha256": "6220cd373b0d2430c7007a14ec3ea64e286f99918822580f940f374aa44b24d9",
+    "bytes": 3480
+  },
+  "package-lock.json": {
+    "sha256": "fa840b6564f0a0e0d451cf5b809434e400134ac34405a88c52b1ffef41bf3c12",
+    "bytes": 66953
+  }
+}

@@ -1,0 +1,59 @@
+<?xml version='1.0' encoding='utf-8'?>
+<gpx version="1.1" creator="CS6496 synthetic test generator" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata>
+    <desc>SYNTHETIC TEST DATA. Not a recorded human activity.</desc>
+  </metadata>
+  <trk>
+    <name>synthetic_3km_16points (synthetic)</name>
+    <trkseg>
+      <trkpt lat="0.000000000000" lon="0.000000000000">
+        <time>2026-11-09T00:00:00Z</time>
+      </trkpt>
+      <trkpt lat="0.001798643212" lon="0.000000000000">
+        <time>2026-11-09T00:00:01Z</time>
+      </trkpt>
+      <trkpt lat="0.003597286424" lon="0.000000000000">
+        <time>2026-11-09T00:00:02Z</time>
+      </trkpt>
+      <trkpt lat="0.005395929636" lon="0.000000000000">
+        <time>2026-11-09T00:00:03Z</time>
+      </trkpt>
+      <trkpt lat="0.007194572847" lon="0.000000000000">
+        <time>2026-11-09T00:00:04Z</time>
+      </trkpt>
+      <trkpt lat="0.008993216059" lon="0.000000000000">
+        <time>2026-11-09T00:00:05Z</time>
+      </trkpt>
+      <trkpt lat="0.010791859271" lon="0.000000000000">
+        <time>2026-11-09T00:00:06Z</time>
+      </trkpt>
+      <trkpt lat="0.012590502483" lon="0.000000000000">
+        <time>2026-11-09T00:00:07Z</time>
+      </trkpt>
+      <trkpt lat="0.014389145695" lon="0.000000000000">
+        <time>2026-11-09T00:00:08Z</time>
+      </trkpt>
+      <trkpt lat="0.016187788907" lon="0.000000000000">
+        <time>2026-11-09T00:00:09Z</time>
+      </trkpt>
+      <trkpt lat="0.017986432118" lon="0.000000000000">
+        <time>2026-11-09T00:00:10Z</time>
+      </trkpt>
+      <trkpt lat="0.019785075330" lon="0.000000000000">
+        <time>2026-11-09T00:00:11Z</time>
+      </trkpt>
+      <trkpt lat="0.021583718542" lon="0.000000000000">
+        <time>2026-11-09T00:00:12Z</time>
+      </trkpt>
+      <trkpt lat="0.023382361754" lon="0.000000000000">
+        <time>2026-11-09T00:00:13Z</time>
+      </trkpt>
+      <trkpt lat="0.025181004966" lon="0.000000000000">
+        <time>2026-11-09T00:00:14Z</time>
+      </trkpt>
+      <trkpt lat="0.026979648178" lon="0.000000000000">
+        <time>2026-11-09T00:00:15Z</time>
+      </trkpt>
+    </trkseg>
+  </trk>
+</gpx>

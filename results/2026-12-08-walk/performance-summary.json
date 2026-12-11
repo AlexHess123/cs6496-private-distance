@@ -1,0 +1,464 @@
+{
+  "workloads": [
+    {
+      "name": "walk-1km",
+      "statistics": {
+        "commitmentMs": {
+          "n": 3,
+          "min": 13.434332999997423,
+          "median": 13.955333999998402,
+          "max": 14.435209000000214,
+          "mean": 13.941625333332013,
+          "sampleStddev": 0.5005788024894023
+        },
+        "witnessMs": {
+          "n": 3,
+          "min": 329.413958000001,
+          "median": 331.6206660000007,
+          "max": 368.25295800000083,
+          "mean": 343.09586066666753,
+          "sampleStddev": 21.814606339066042
+        },
+        "proveMs": {
+          "n": 3,
+          "min": 8923.562999,
+          "median": 9183.001501000006,
+          "max": 9374.179918,
+          "mean": 9160.248139333336,
+          "sampleStddev": 226.1684958667186
+        },
+        "verifyMs": {
+          "n": 3,
+          "min": 38.06195899999875,
+          "median": 38.878709000000526,
+          "max": 39.89537500000006,
+          "mean": 38.94534766666644,
+          "sampleStddev": 0.9185227766291137
+        },
+        "packetJsonBytes": {
+          "n": 3,
+          "min": 5233,
+          "median": 5234,
+          "max": 5234,
+          "mean": 5233.666666666667,
+          "sampleStddev": 0.5773502691896257
+        },
+        "proofJsonBytesTotal": {
+          "n": 3,
+          "min": 3614,
+          "median": 3617,
+          "max": 3619,
+          "mean": 3616.6666666666665,
+          "sampleStddev": 2.516611478423583
+        }
+      },
+      "trials": [
+        {
+          "run": 0,
+          "commitmentMs": 14.435209000000214,
+          "witnessMs": 368.25295800000083,
+          "proveMs": 9374.179918,
+          "verifyMs": 38.878709000000526,
+          "verified": true,
+          "chunks": 5,
+          "packetJsonBytes": 5234,
+          "proofJsonBytesTotal": 3619
+        },
+        {
+          "run": 1,
+          "commitmentMs": 13.955333999998402,
+          "witnessMs": 331.6206660000007,
+          "proveMs": 8923.562999,
+          "verifyMs": 39.89537500000006,
+          "verified": true,
+          "chunks": 5,
+          "packetJsonBytes": 5234,
+          "proofJsonBytesTotal": 3614
+        },
+        {
+          "run": 2,
+          "commitmentMs": 13.434332999997423,
+          "witnessMs": 329.413958000001,
+          "proveMs": 9183.001501000006,
+          "verifyMs": 38.06195899999875,
+          "verified": true,
+          "chunks": 5,
+          "packetJsonBytes": 5233,
+          "proofJsonBytesTotal": 3617
+        }
+      ],
+      "trialCount": 3,
+      "cpu": "Apple M3 Pro",
+      "node": "v24.22.3",
+      "trialPolicy": "Sequential in one process; no warm-up discarded; loaded calculator/Poseidon initialization and setup excluded; first trial retained"
+    },
+    {
+      "name": "walk-stride1",
+      "statistics": {
+        "commitmentMs": {
+          "n": 3,
+          "min": 13.679542000003494,
+          "median": 13.86724900000263,
+          "max": 14.54183400000062,
+          "mean": 14.029541666668914,
+          "sampleStddev": 0.4534766317628739
+        },
+        "witnessMs": {
+          "n": 3,
+          "min": 329.47716800000126,
+          "median": 365.41720800000166,
+          "max": 370.27958299999955,
+          "mean": 355.05798633333416,
+          "sampleStddev": 22.28664112450296
+        },
+        "proveMs": {
+          "n": 3,
+          "min": 9108.525750000003,
+          "median": 9452.397208999999,
+          "max": 9571.1905,
+          "mean": 9377.371153000002,
+          "sampleStddev": 240.28389361820808
+        },
+        "verifyMs": {
+          "n": 3,
+          "min": 38.72125000000233,
+          "median": 39.490875000001324,
+          "max": 40.30537499999991,
+          "mean": 39.50583333333452,
+          "sampleStddev": 0.7921684276127249
+        },
+        "packetJsonBytes": {
+          "n": 3,
+          "min": 5225,
+          "median": 5230,
+          "max": 5231,
+          "mean": 5228.666666666667,
+          "sampleStddev": 3.214550253664318
+        },
+        "proofJsonBytesTotal": {
+          "n": 3,
+          "min": 3614,
+          "median": 3614,
+          "max": 3616,
+          "mean": 3614.6666666666665,
+          "sampleStddev": 1.1547005383792517
+        }
+      },
+      "trials": [
+        {
+          "run": 0,
+          "commitmentMs": 14.54183400000062,
+          "witnessMs": 365.41720800000166,
+          "proveMs": 9571.1905,
+          "verifyMs": 39.490875000001324,
+          "verified": true,
+          "chunks": 5,
+          "packetJsonBytes": 5231,
+          "proofJsonBytesTotal": 3616
+        },
+        {
+          "run": 1,
+          "commitmentMs": 13.679542000003494,
+          "witnessMs": 329.47716800000126,
+          "proveMs": 9108.525750000003,
+          "verifyMs": 38.72125000000233,
+          "verified": true,
+          "chunks": 5,
+          "packetJsonBytes": 5230,
+          "proofJsonBytesTotal": 3614
+        },
+        {
+          "run": 2,
+          "commitmentMs": 13.86724900000263,
+          "witnessMs": 370.27958299999955,
+          "proveMs": 9452.397208999999,
+          "verifyMs": 40.30537499999991,
+          "verified": true,
+          "chunks": 5,
+          "packetJsonBytes": 5225,
+          "proofJsonBytesTotal": 3614
+        }
+      ],
+      "trialCount": 3,
+      "cpu": "Apple M3 Pro",
+      "node": "v24.22.3",
+      "trialPolicy": "Sequential in one process; no warm-up discarded; loaded calculator/Poseidon initialization and setup excluded; first trial retained"
+    },
+    {
+      "name": "walk-stride2",
+      "statistics": {
+        "commitmentMs": {
+          "n": 3,
+          "min": 8.324999999998909,
+          "median": 8.582500999999638,
+          "max": 8.76379199999974,
+          "mean": 8.557097666666095,
+          "sampleStddev": 0.22049626260896935
+        },
+        "witnessMs": {
+          "n": 3,
+          "min": 201.9183749999993,
+          "median": 205.26516699999866,
+          "max": 226.44362399999972,
+          "mean": 211.20905533333257,
+          "sampleStddev": 13.299222383935183
+        },
+        "proveMs": {
+          "n": 3,
+          "min": 5377.947333999999,
+          "median": 5455.663666999999,
+          "max": 5742.495499,
+          "mean": 5525.368833333333,
+          "sampleStddev": 192.01028308761295
+        },
+        "verifyMs": {
+          "n": 3,
+          "min": 25.022624999997788,
+          "median": 25.222458000000188,
+          "max": 27.262292000000343,
+          "mean": 25.835791666666108,
+          "sampleStddev": 1.2394195043343905
+        },
+        "packetJsonBytes": {
+          "n": 3,
+          "min": 3232,
+          "median": 3233,
+          "max": 3236,
+          "mean": 3233.6666666666665,
+          "sampleStddev": 2.0816659994661326
+        },
+        "proofJsonBytesTotal": {
+          "n": 3,
+          "min": 2167,
+          "median": 2168,
+          "max": 2169,
+          "mean": 2168,
+          "sampleStddev": 1
+        }
+      },
+      "trials": [
+        {
+          "run": 0,
+          "commitmentMs": 8.582500999999638,
+          "witnessMs": 226.44362399999972,
+          "proveMs": 5742.495499,
+          "verifyMs": 27.262292000000343,
+          "verified": true,
+          "chunks": 3,
+          "packetJsonBytes": 3236,
+          "proofJsonBytesTotal": 2169
+        },
+        {
+          "run": 1,
+          "commitmentMs": 8.76379199999974,
+          "witnessMs": 205.26516699999866,
+          "proveMs": 5455.663666999999,
+          "verifyMs": 25.222458000000188,
+          "verified": true,
+          "chunks": 3,
+          "packetJsonBytes": 3233,
+          "proofJsonBytesTotal": 2168
+        },
+        {
+          "run": 2,
+          "commitmentMs": 8.324999999998909,
+          "witnessMs": 201.9183749999993,
+          "proveMs": 5377.947333999999,
+          "verifyMs": 25.022624999997788,
+          "verified": true,
+          "chunks": 3,
+          "packetJsonBytes": 3232,
+          "proofJsonBytesTotal": 2167
+        }
+      ],
+      "trialCount": 3,
+      "cpu": "Apple M3 Pro",
+      "node": "v24.22.3",
+      "trialPolicy": "Sequential in one process; no warm-up discarded; loaded calculator/Poseidon initialization and setup excluded; first trial retained"
+    },
+    {
+      "name": "walk-stride5",
+      "statistics": {
+        "commitmentMs": {
+          "n": 3,
+          "min": 2.911957999999686,
+          "median": 2.931040999999823,
+          "max": 3.131208000000015,
+          "mean": 2.9914023333331747,
+          "sampleStddev": 0.12145064242881178
+        },
+        "witnessMs": {
+          "n": 3,
+          "min": 67.4691670000002,
+          "median": 67.88058300000012,
+          "max": 91.927416,
+          "mean": 75.75905533333344,
+          "sampleStddev": 14.003722032617674
+        },
+        "proveMs": {
+          "n": 3,
+          "min": 1802.4860830000002,
+          "median": 1844.0091659999998,
+          "max": 1901.919375,
+          "mean": 1849.4715413333333,
+          "sampleStddev": 49.94119589778522
+        },
+        "verifyMs": {
+          "n": 3,
+          "min": 9.132916999999907,
+          "median": 10.174417000000176,
+          "max": 11.035334000000148,
+          "mean": 10.114222666666743,
+          "sampleStddev": 0.9526358846886737
+        },
+        "packetJsonBytes": {
+          "n": 3,
+          "min": 1240,
+          "median": 1241,
+          "max": 1242,
+          "mean": 1241,
+          "sampleStddev": 1
+        },
+        "proofJsonBytesTotal": {
+          "n": 3,
+          "min": 722,
+          "median": 723,
+          "max": 724,
+          "mean": 723,
+          "sampleStddev": 1
+        }
+      },
+      "trials": [
+        {
+          "run": 0,
+          "commitmentMs": 3.131208000000015,
+          "witnessMs": 91.927416,
+          "proveMs": 1901.919375,
+          "verifyMs": 9.132916999999907,
+          "verified": true,
+          "chunks": 1,
+          "packetJsonBytes": 1242,
+          "proofJsonBytesTotal": 724
+        },
+        {
+          "run": 1,
+          "commitmentMs": 2.911957999999686,
+          "witnessMs": 67.4691670000002,
+          "proveMs": 1802.4860830000002,
+          "verifyMs": 10.174417000000176,
+          "verified": true,
+          "chunks": 1,
+          "packetJsonBytes": 1241,
+          "proofJsonBytesTotal": 723
+        },
+        {
+          "run": 2,
+          "commitmentMs": 2.931040999999823,
+          "witnessMs": 67.88058300000012,
+          "proveMs": 1844.0091659999998,
+          "verifyMs": 11.035334000000148,
+          "verified": true,
+          "chunks": 1,
+          "packetJsonBytes": 1240,
+          "proofJsonBytesTotal": 722
+        }
+      ],
+      "trialCount": 3,
+      "cpu": "Apple M3 Pro",
+      "node": "v24.22.3",
+      "trialPolicy": "Sequential in one process; no warm-up discarded; loaded calculator/Poseidon initialization and setup excluded; first trial retained"
+    },
+    {
+      "name": "walk-stride10",
+      "statistics": {
+        "commitmentMs": {
+          "n": 3,
+          "min": 2.7790830000003552,
+          "median": 2.918542000000002,
+          "max": 3.0417499999998654,
+          "mean": 2.913125000000074,
+          "sampleStddev": 0.1314172596690978
+        },
+        "witnessMs": {
+          "n": 3,
+          "min": 64.35295899999983,
+          "median": 67.86095800000021,
+          "max": 92.60833300000002,
+          "mean": 74.94075000000002,
+          "sampleStddev": 15.400783455474517
+        },
+        "proveMs": {
+          "n": 3,
+          "min": 1815.2622499999998,
+          "median": 1925.4003329999998,
+          "max": 1966.0417499999994,
+          "mean": 1902.2347776666663,
+          "sampleStddev": 78.01343871724137
+        },
+        "verifyMs": {
+          "n": 3,
+          "min": 10.365833999999268,
+          "median": 11.55383299999994,
+          "max": 11.587916999999834,
+          "mean": 11.169194666666348,
+          "sampleStddev": 0.6959394372535798
+        },
+        "packetJsonBytes": {
+          "n": 3,
+          "min": 1239,
+          "median": 1239,
+          "max": 1240,
+          "mean": 1239.3333333333333,
+          "sampleStddev": 0.5773502691896258
+        },
+        "proofJsonBytesTotal": {
+          "n": 3,
+          "min": 721,
+          "median": 722,
+          "max": 723,
+          "mean": 722,
+          "sampleStddev": 1
+        }
+      },
+      "trials": [
+        {
+          "run": 0,
+          "commitmentMs": 2.918542000000002,
+          "witnessMs": 92.60833300000002,
+          "proveMs": 1925.4003329999998,
+          "verifyMs": 11.55383299999994,
+          "verified": true,
+          "chunks": 1,
+          "packetJsonBytes": 1239,
+          "proofJsonBytesTotal": 721
+        },
+        {
+          "run": 1,
+          "commitmentMs": 3.0417499999998654,
+          "witnessMs": 67.86095800000021,
+          "proveMs": 1966.0417499999994,
+          "verifyMs": 10.365833999999268,
+          "verified": true,
+          "chunks": 1,
+          "packetJsonBytes": 1240,
+          "proofJsonBytesTotal": 723
+        },
+        {
+          "run": 2,
+          "commitmentMs": 2.7790830000003552,
+          "witnessMs": 64.35295899999983,
+          "proveMs": 1815.2622499999998,
+          "verifyMs": 11.587916999999834,
+          "verified": true,
+          "chunks": 1,
+          "packetJsonBytes": 1239,
+          "proofJsonBytesTotal": 722
+        }
+      ],
+      "trialCount": 3,
+      "cpu": "Apple M3 Pro",
+      "node": "v24.22.3",
+      "trialPolicy": "Sequential in one process; no warm-up discarded; loaded calculator/Poseidon initialization and setup excluded; first trial retained"
+    }
+  ]
+}

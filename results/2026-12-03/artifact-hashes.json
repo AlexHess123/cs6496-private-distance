@@ -1,0 +1,16 @@
+{
+  "scope": "Source and development artifacts in use for December 3 evaluation; hashes recorded during the sequential run, not an independent audit",
+  "sha256": {
+    "zk/gps/gps16.circom": "3452b513c1bd5a3d21a6bbdca8d39ad3ff655d1b5e467e96d6befa4222e32a76",
+    "zk/gps/build/16/gps16.r1cs": "7bf70d11a4ef4f1566b3cd68d23606017f567b651c097ce6a7869c971c15c9f7",
+    "zk/gps/build/16/development.zkey": "b0d30e46b8f30bdf756278bf96fc2d1ea6a9d10f88ba43cd6b6d94cbfa831745",
+    "verifier_bundle_gps/verification_key.json": "f01c89484ce92c4ddbf198e443b224dd6bba47d2776bb68461940241c5ded8a0",
+    "package-lock.json": "fa840b6564f0a0e0d451cf5b809434e400134ac34405a88c52b1ffef41bf3c12",
+    "zk/gps/downsampling.py": "8e954eea349d3f6dad04f55f33c7a284ec0acbc0f099b74f6b9e6c49e20b9b91",
+    "zk/gps/benchmark.mjs": "878161b63368044e98c663be38ddc9eeb89e3ca4a452355e20760f3afe8a8f5b",
+    "zk/gps/run-downsampling.mjs": "559ff9dae5f35f07a77b28a88bbbc42e6ff571a8fee941469c0b9d4df10ebd82",
+    "summarize_downsampling.py": "55c839ccbd018b7c95114e4f21da96aa5c59a2fce685c61581147b16ba67c663",
+    "plot_downsampling.py": "a7240d295a3d37fa18c0d943071a21d23ce789dc4117b226404b2f1f0cbca5e8",
+    "zk/gps/attestation.mjs": "fde23eaa77e5e913bb04c3283083dc8e0071aba27d4bf3a61a22792c3e9d5bb1"
+  }
+}

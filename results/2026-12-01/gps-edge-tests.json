@@ -1,0 +1,32 @@
+[
+  {
+    "name": "antimeridian",
+    "witnessAccepted": true,
+    "all48CartesianOutputsMatchIntegerReference": true
+  },
+  {
+    "name": "equivalent_longitude_boundary",
+    "witnessAccepted": true,
+    "all48CartesianOutputsMatchIntegerReference": true
+  },
+  {
+    "name": "north_pole",
+    "witnessAccepted": true,
+    "all48CartesianOutputsMatchIntegerReference": true
+  },
+  {
+    "name": "south_pole",
+    "witnessAccepted": true,
+    "all48CartesianOutputsMatchIntegerReference": true
+  },
+  {
+    "name": "stationary_zero_chunk",
+    "witnessAccepted": true,
+    "all48CartesianOutputsMatchIntegerReference": true
+  },
+  {
+    "name": "two_segments",
+    "witnessAccepted": true,
+    "all48CartesianOutputsMatchIntegerReference": true
+  }
+]

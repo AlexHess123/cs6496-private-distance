@@ -1,0 +1,32 @@
+[
+  {
+    "name": "downsample-circle-stride1",
+    "verified": true,
+    "manifestDigest": "971f96c53d992f366c6acce7367714f6f70fef2334168b1c88c0cf245dca7bc7"
+  },
+  {
+    "name": "downsample-circle-stride5",
+    "verified": true,
+    "manifestDigest": "a0143edc2d7ccd08b6dfd9f853ba402578e5ca2c0c1b6ad67bd3419d90a33d37"
+  },
+  {
+    "name": "downsample-circle-stride10",
+    "verified": true,
+    "manifestDigest": "1bc80eb4d0e0dd89d3a61b1014aeb7134a6ae3f57d92483c3d51ca2ef98d0572"
+  },
+  {
+    "name": "downsample-public-stride1",
+    "verified": true,
+    "manifestDigest": "39eeed457217a8a49293eadce5a8e95d2714acae4d4485a6234545c80d89bfb5"
+  },
+  {
+    "name": "downsample-public-stride5",
+    "verified": true,
+    "manifestDigest": "0b72dee4fc52686e84916e68a7e1627753c5f3963c8e67726121272bebde6bae"
+  },
+  {
+    "name": "downsample-public-stride10",
+    "verified": true,
+    "manifestDigest": "36c2c4f1d038017ad86bbe505b046408f669fa26e7cc9eb1cb75e113c7bcc13e"
+  }
+]

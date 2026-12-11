@@ -1,0 +1,41 @@
+test_analytical_equatorial_degree (test_distance.DistanceTests.test_analytical_equatorial_degree) ... ok
+test_analytical_meridian (test_distance.DistanceTests.test_analytical_meridian) ... ok
+test_antimeridian (test_distance.DistanceTests.test_antimeridian) ... ok
+test_invalid_coordinates (test_distance.DistanceTests.test_invalid_coordinates) ... ok
+test_invalid_threshold (test_distance.DistanceTests.test_invalid_threshold) ... ok
+test_loop_accumulates_distance (test_distance.DistanceTests.test_loop_accumulates_distance) ... ok
+test_multiple_tracks_not_connected (test_distance.DistanceTests.test_multiple_tracks_not_connected) ... ok
+test_near_pole_and_antipodes (test_distance.DistanceTests.test_near_pole_and_antipodes) ... ok
+test_reject_bad_gpx (test_distance.DistanceTests.test_reject_bad_gpx) ... ok
+test_same_point (test_distance.DistanceTests.test_same_point) ... ok
+test_segment_gap_not_connected (test_distance.DistanceTests.test_segment_gap_not_connected) ... ok
+test_six_km_passes (test_distance.DistanceTests.test_six_km_passes) ... ok
+test_stationary_noise_inflates_distance (test_distance.DistanceTests.test_stationary_noise_inflates_distance) ... ok
+test_summary_does_not_include_coordinates (test_distance.DistanceTests.test_summary_does_not_include_coordinates) ... ok
+test_three_km_fails (test_distance.DistanceTests.test_three_km_fails) ... ok
+test_threshold_boundaries_use_unrounded_distance (test_distance.DistanceTests.test_threshold_boundaries_use_unrounded_distance) ... ok
+test_endpoints_and_no_duplicates (test_downsampling.SamplingTests.test_endpoints_and_no_duplicates) ... ok
+test_invalid_stride (test_downsampling.SamplingTests.test_invalid_stride) ... ok
+test_segments_stay_separate (test_downsampling.SamplingTests.test_segments_stay_separate) ... ok
+test_2000_final_padding_and_all_original_edges (test_gps_chunks.ChunkTests.test_2000_final_padding_and_all_original_edges) ... ok
+test_3km_rejects_5km (test_gps_chunks.ChunkTests.test_3km_rejects_5km) ... ok
+test_above_point_limit_rejected_without_truncation (test_gps_chunks.ChunkTests.test_above_point_limit_rejected_without_truncation) ... ok
+test_all_breaks_and_stationary_chunks (test_gps_chunks.ChunkTests.test_all_breaks_and_stationary_chunks) ... ok
+test_claim_allocation (test_gps_chunks.ChunkTests.test_claim_allocation) ... ok
+test_segment_gap_at_boundary (test_gps_chunks.ChunkTests.test_segment_gap_at_boundary) ... ok
+test_shared_endpoints_and_exact_edge_cover (test_gps_chunks.ChunkTests.test_shared_endpoints_and_exact_edge_cover) ... ok
+test_exact_e7_half_even_from_source (test_gps_model.DecimalInputTests.test_exact_e7_half_even_from_source) ... ok
+test_coordinate_error_seeded (test_gps_model.GPSModelTests.test_coordinate_error_seeded) ... ok
+test_gap_padding_and_threshold (test_gps_model.GPSModelTests.test_gap_padding_and_threshold) ... ok
+test_global_lower_bound_seeded (test_gps_model.GPSModelTests.test_global_lower_bound_seeded) ... ok
+test_range_rejection (test_gps_model.GPSModelTests.test_range_rejection) ... ok
+test_threshold_near_distance (test_gps_model.GPSModelTests.test_threshold_near_distance) ... ok
+test_gaps_excluded (test_preparation.PreparationTests.test_gaps_excluded) ... ok
+test_geographic_edges_lower_bound (test_preparation.PreparationTests.test_geographic_edges_lower_bound) ... ok
+test_no_silent_downsample (test_preparation.PreparationTests.test_no_silent_downsample) ... ok
+test_threshold_range (test_preparation.PreparationTests.test_threshold_range) ... ok
+
+----------------------------------------------------------------------
+Ran 36 tests in 0.387s
+
+OK
