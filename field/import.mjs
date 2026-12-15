@@ -40,7 +40,7 @@ export function verifyCapture(env,dir,key=keyDigest()){
   const fixes=data.fixes;
   requireThat(data.version===1&&Array.isArray(fixes)&&fixes.length>=2&&fixes.length<=2000,'Invalid capture');
   let previous,review=0,observed=0;
-  let anchor=fixes[0];
+  let anchor=fixes[0],energy=0,samples=0;
   const track=fixes.map(p=>{
     requireThat(Number.isSafeInteger(p.ms)&&p.ms>=session.issued-5000&&p.ms<=end+5000&&
       (!previous||p.ms>previous.ms)&&p.simulated===false,'Invalid timestamp or simulated fix');
@@ -48,6 +48,7 @@ export function verifyCapture(env,dir,key=keyDigest()){
       Math.abs(p.lon)<=180&&p.accuracy>=0,'Invalid location');
     requireThat((p.steps==null||(Number.isSafeInteger(p.steps)&&p.steps>=0))&&
       (p.rms==null||(Number.isFinite(p.rms)&&p.rms>=0)),'Invalid motion');
+    if(previous && p.rms!=null){energy+=p.rms*p.rms;samples++;}
     previous=p;
     if(p.ms-anchor.ms>=15000){
       const seconds=(p.ms-anchor.ms)/1000;
@@ -55,12 +56,12 @@ export function verifyCapture(env,dir,key=keyDigest()){
       const distance=6371000*rad*Math.hypot(p.lat-anchor.lat,
         ((p.lon-anchor.lon+540)%360-180)*Math.cos(rad*(p.lat+anchor.lat)/2));
       if(seconds<=30&&distance>=seconds&&Math.max(anchor.accuracy,p.accuracy)<=30&&
-         anchor.steps!=null&&p.steps!=null&&p.steps>=anchor.steps&&p.rms!=null){
+         anchor.steps!=null&&p.steps!=null&&p.steps>=anchor.steps&&samples>=3){
         observed++;
         const cadence=(p.steps-anchor.steps)*60/seconds;
-        if(cadence<45&&p.rms<.08) review++;
+        if(cadence<45&&Math.sqrt(energy/samples)<.08) review++;
       }
-      anchor=p;
+      anchor=p;energy=0;samples=0;
     }
     return '<trkpt lat="'+p.lat+'" lon="'+p.lon+'"><time>'+new Date(p.ms).toISOString()+
       '</time><extensions><horizontalAccuracyMeters>'+p.accuracy+'</horizontalAccuracyMeters></extensions></trkpt>';
@@ -88,6 +89,13 @@ function main(){
     requireThat([0,2].includes(proof.status),'Prover failed');
     const result=JSON.parse(proof.stdout);
     requireThat(result.goalCm===capture.session.goalCm&&result.goalMet===(proof.status===0),'Unexpected result');
+    const reference=goal==null?null:Number(goal);
+    if(reference!==null){
+      requireThat(Number.isFinite(reference)&&reference>0,'Invalid reference distance');
+      const report=spawnSync('python3',['field/compare.py',reference+'='+file],{cwd:root,encoding:'utf8'});
+      requireThat(report.status===0,'Reference comparison failed');
+      console.error('Private calibration',report.stdout);
+    }
     capture.consume();
     console.log(JSON.stringify({...result,signatureVerified:true,motion:capture.review?'review':
         capture.observed?'no flag in observed windows':'insufficient evidence'}));

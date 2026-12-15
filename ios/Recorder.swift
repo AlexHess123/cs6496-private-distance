@@ -31,6 +31,7 @@ final class Recorder: NSObject, ObservableObject, CLLocationManagerDelegate {
     private var fixes: [Fix] = []
     private var generation = UUID()
     @Published var recording = false
+    @Published var retrySave = false
     @Published var count = 0
     @Published var status = "Allow location before starting."
     @Published var fingerprint = ""
@@ -58,7 +59,7 @@ final class Recorder: NSObject, ObservableObject, CLLocationManagerDelegate {
         } catch { status = "Hardware signing unavailable. Use a physical iPhone and unlock it." }
     }
     func start() {
-        guard key != nil, !recording else {return}
+        guard key != nil, !recording, !retrySave else {return}
         guard challenge.range(of:"^[0-9a-f]{32}$",options:.regularExpression) != nil else {
             status = "Paste the 32-character challenge from your Mac."; return
         }
@@ -112,6 +113,7 @@ final class Recorder: NSObject, ObservableObject, CLLocationManagerDelegate {
         recording = false
         location.stopUpdatingLocation(); pedometer.stopUpdates(); motion.stopDeviceMotionUpdates()
         guard fixes.count >= 2, let key else {status = "Too few fixes to sign.";return}
+        retrySave = true
         do {
             let payload = try JSONEncoder().encode(Capture(version:1,challenge:challenge,fixes:fixes))
             let envelope = Envelope(payload:payload, signature:try key.signature(for:payload).derRepresentation,
@@ -119,6 +121,7 @@ final class Recorder: NSObject, ObservableObject, CLLocationManagerDelegate {
             let url = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString+".gpscapture")
             try JSONEncoder().encode(envelope).write(to:url,options:[.atomic,.completeFileProtection])
             file = url
+            retrySave = false
             status = "Signed locally. AirDrop only to your own Mac."
         } catch { status = "Could not sign or save. Unlock and retry." }
     }
@@ -135,14 +138,14 @@ final class Recorder: NSObject, ObservableObject, CLLocationManagerDelegate {
                     }
                     Section("Before the run") {
                         TextField("Paste challenge",text:$recorder.challenge)
-                            .textInputAutocapitalization(.never).autocorrectionDisabled().disabled(recorder.recording)
+                            .textInputAutocapitalization(.never).autocorrectionDisabled().disabled(recorder.recording || recorder.retrySave)
                         Text("GPS and motion stay local. This prototype stops at 2,000 fixes. Keep the app open in the background.")
                     }
                     Section("Activity") {
                         Text("\(recorder.count) GPS fixes").font(.title2.bold()).monospacedDigit()
                         Text(recorder.status)
-                        Button(recorder.recording ? "Stop and sign" : "Start recording") {
-                            if recorder.recording { recorder.finish() } else { recorder.start() }
+                        Button(recorder.retrySave ? "Retry saving" : recorder.recording ? "Stop and sign" : "Start recording") {
+                            if recorder.recording || recorder.retrySave { recorder.finish() } else { recorder.start() }
                         }.disabled(recorder.fingerprint.isEmpty)
                     }
                     if let file = recorder.file {
