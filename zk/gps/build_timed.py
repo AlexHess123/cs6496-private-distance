@@ -1,10 +1,11 @@
 """Generate a separate timed circuit from the original, preserving historical keys."""
 from pathlib import Path
-import subprocess
+import subprocess, sys
+profile = "field" if "--field" in sys.argv else "timed"
 
 root = Path(__file__).resolve().parents[2]
 gps = root/'zk/gps'
-out = gps/'build/timed'
+out = gps/'build'/profile
 out.mkdir(exist_ok=True)
 src = (gps/'gps16.circom').read_text()
 def edit(old,new):
@@ -32,6 +33,13 @@ edit('total[i+1] <==', '''// Nondecreasing even across gaps. Equal times only fo
   speedOK[i].in[1] <== elapsed[i]*11176;speedOK[i].out===1;
   total[i+1] <==''')
 src=src.replace('649620261201','649620261214').replace('649620261202','649620261215')
-(gps/'gpstimed.circom').write_text(src)
-subprocess.run(['node','node_modules/circom2/cli.js','zk/gps/gpstimed.circom','--r1cs','--wasm','--O1','-o',str(out)],cwd=root,check=True)
-subprocess.run(['node','zk/gps/setup.mjs','timed','17','local'],cwd=root,check=True)
+if profile=='field':
+    edit('component elapsedBits[N-1];','component shortEnough[N-1];component elapsedBits[N-1];')
+    edit('active[i]*movedTime[i].out===0;', '''active[i]*movedTime[i].out===0;
+  shortEnough[i]=LessEqThan(48);
+  shortEnough[i].in[0] <== elapsed[i];shortEnough[i].in[1] <== 30000;
+  (1-shortEnough[i].out)*active[i]===0;''')
+name='gps'+profile+'.circom'
+(gps/name).write_text(src)
+subprocess.run(['node','node_modules/circom2/cli.js','zk/gps/'+name,'--r1cs','--wasm','--O1','-o',str(out)],cwd=root,check=True)
+subprocess.run(['node','zk/gps/setup.mjs',profile,'17','local'],cwd=root,check=True)

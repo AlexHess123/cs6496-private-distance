@@ -1,3 +1,4 @@
+import {allocate} from './wave-policy.mjs';
 // Local event simulator. Private chunks stay on the recorder/prover side.
 import crypto from 'node:crypto';
 import fs from 'node:fs/promises';
@@ -53,24 +54,32 @@ export class Organizer {
 }
 
 async function main(){
+  const flags=['--strict','--timed','--robust','--field','--summary'];
+  const args=process.argv.slice(2);
+  if(args.some(a=>a.startsWith('--')&&!flags.includes(a)) ||
+     args.filter(a=>flags.slice(0,4).includes(a)).length>1) throw Error('Unknown or conflicting profile');
+  const field=args.includes('--field');
+  const summary=args.includes('--summary');
   const strict=process.argv.includes('--strict');
-  const robust=process.argv.includes('--robust');
+  const robust=field||process.argv.includes('--robust');
   if(robust&&strict) throw Error('Choose robust or strict');
   const timed=robust||strict||process.argv.includes('--timed');
-  const [path,goal,seconds='300',mode='adaptive',speed='fast',loss='0.005']=process.argv.slice(2).filter(arg=>!['--timed','--strict','--robust'].includes(arg));
+  const [path,goal,seconds='300',mode='adaptive',speed='fast',loss='0.005']=args.filter(arg=>!flags.includes(arg));
+  if (field && mode==='tenth') throw Error('Field profile requires adaptive or all');
+  if (summary && Number(seconds)!==0) throw Error('Summary requires a single batch');
   if (!path || !['fast','realtime'].includes(speed)) throw Error('Expected GPX goalCm intervalSeconds mode fast|realtime loss');
-  const dir=new URL(timed?'./build/timed/':'./build/16/',import.meta.url);
+  const dir=new URL(field?'./build/field/':timed?'./build/timed/':'./build/16/',import.meta.url);
   const key=JSON.parse(await fs.readFile(new URL('verification_key.json',dir)));
   const keySha256=crypto.createHash('sha256').update(JSON.stringify(key)).digest('hex');
   const {publicKey,privateKey}=generateRecorderKeys();
   const organizer=new Organizer(key,publicKey,Number(goal));
   const salt=BigInt('0x'+crypto.randomBytes(31).toString('hex')).toString();
   const poseidon=await buildPoseidon();
-  const circuit=timed?'gpstimed':'gps16';
+  const circuit=field?'gpsfield':timed?'gpstimed':'gps16';
   const calculator=await (await import(new URL(circuit+'_js/witness_calculator.js',dir))).default(
     await fs.readFile(new URL(circuit+'_js/'+circuit+'.wasm',dir)));
   const source=spawn('python3',[fileURLToPath(new URL('./adaptive.py',import.meta.url)),path,
-    '--interval',seconds,'--mode',mode,'--loss',loss,'--prover-pipe',...(timed?[robust?'--robust':strict?'--strict':'--timed']:[])],{stdio:['ignore','pipe','inherit']});
+    '--interval',seconds,'--mode',mode,'--loss',loss,'--prover-pipe',...(timed?[field?'--field':robust?'--robust':strict?'--strict':'--timed']:[])],{stdio:['ignore','pipe','inherit']});
   const done=new Promise(resolve=>source.on('close',resolve));
   const start=performance.now();
   let remaining=Number(goal),proofs=0,totalMs=0,finishMs=0,carry=[];
@@ -79,23 +88,8 @@ async function main(){
     if (speed==='realtime') await delay(Math.max(0,batch.endSec*1000-(performance.now()-start)));
     if (organizer.passed) continue;
     const chunks=carry.concat(batch.chunks);
-    // Only reveal a rounded-down wave total until the goal can be met.
-    const capacity=chunks.reduce((n,c)=>n+c.thresholdCm,0);
-    const goalCm=capacity>=remaining ? remaining : Math.floor(capacity/1000)*1000;
+    const goalCm=allocate(chunks,remaining);
     if (!goalCm){carry=chunks;continue;}
-    let left=goalCm;
-    for(const c of chunks){
-      const grant=Math.min(left,Math.floor(c.thresholdCm/1000)*1000);
-      left-=grant;
-      c.extra=c.thresholdCm-grant;
-      c.thresholdCm=grant;
-    }
-    for(const c of chunks){
-      const grant=Math.min(left,c.extra);
-      c.thresholdCm+=grant;
-      left-=grant;
-      delete c.extra;
-    }
     carry=[];
     const ping=organizer.ping();
     const t=performance.now();
@@ -117,11 +111,12 @@ async function main(){
     proofs+=chunks.length;
     totalMs+=elapsed;
     finishMs=elapsed;
-    console.log(JSON.stringify({endSec:batch.endSec,proofs:chunks.length,proveMs:Math.round(proveMs),
+    if(!summary) console.log(JSON.stringify({endSec:batch.endSec,proofs:chunks.length,proveMs:Math.round(proveMs),
       batchMs:Math.round(elapsed),verified:true,replayRejected:true}));
   }
   if(await done!==0) throw Error('GPX preparation failed');
-  console.log(JSON.stringify({mode,timed,robust,seconds:Number(seconds),goalMet:organizer.passed,proofs,
+  if(summary) console.log(JSON.stringify({goalCm:Number(goal),goalMet:organizer.passed}));
+  else console.log(JSON.stringify({mode,timed,robust,field,seconds:Number(seconds),goalMet:organizer.passed,proofs,
     totalMs:Math.round(totalMs),lastBatchMs:Math.round(finishMs)}));
   return organizer.passed?0:2;
 }

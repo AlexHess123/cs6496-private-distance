@@ -12,7 +12,7 @@ from distance import Point, haversine_m, trace_distance_m
 from limits import CAPACITY, MAX_INPUT_POINTS
 
 
-def simplify(points, loss=0.005):
+def simplify(points, loss=0.005, field=False):
     """Extend a straight run while its shortcut loses at most loss of its length."""
     if not 0 <= loss < 1:
         raise ValueError('Invalid loss fraction')
@@ -23,17 +23,17 @@ def simplify(points, loss=0.005):
     for prev, point in zip(points, points[1:]):
         step = haversine_m(prev, point)
         length += step
-        if haversine_m(result[-1], point) + 1e-8 < length * (1-loss):
+        if (field and point.ms-result[-1].ms>30000) or haversine_m(result[-1], point) + 1e-8 < length * (1-loss):
             result.append(prev)
             length = step
     return result + [points[-1]]
 
 
-def sample(groups, mode, loss):
+def sample(groups, mode, loss, field=False):
     out = []
     for segment, points in groups:
         if mode == 'adaptive':
-            points = simplify(points, loss)
+            points = simplify(points, loss, field)
         elif mode == 'tenth':
             points = points[:-1:10] + points[-1:]
         out.extend((segment, p) for p in points)
@@ -89,11 +89,15 @@ def main():
     parser.add_argument('--interval', type=int, default=0, help='seconds, 0 for one batch')
     parser.add_argument('--loss', type=float, default=.005)
     parser.add_argument('--mode', choices=['all','tenth','adaptive'], default='adaptive')
+    parser.add_argument('--field',action='store_true')
     parser.add_argument('--robust',action='store_true')
     parser.add_argument('--timed',action='store_true')
     parser.add_argument('--strict',action='store_true')
     parser.add_argument('--prover-pipe', action='store_true')
     args = parser.parse_args()
+    if args.field:
+        args.robust=True
+        if args.mode=='tenth': parser.error('Field profile requires all or adaptive')
     if args.robust and args.strict: parser.error("Choose robust or strict")
     if args.interval < 0 or (args.prover_pipe and sys.stdout.isatty()):
         parser.error('Use nonnegative seconds and never display private inputs')
@@ -104,7 +108,7 @@ def main():
     times = timestamps(args.path) if args.robust or args.interval or args.timed or args.strict else [0]*len(rows)
     if args.robust:
         from robust import accuracy_m, robust_trace
-        rows,times,stats=robust_trace(rows,times,accuracy_m(args.path),args.interval)
+        rows,times,stats=robust_trace(rows,times,accuracy_m(args.path),args.interval,field=args.field)
         if not args.prover_pipe:
             print(json.dumps(stats))
     elif args.timed or args.strict:
@@ -115,7 +119,8 @@ def main():
     for end, groups in windows(rows, times, args.interval):
         original = trace_distance_m([g for _,g in groups])
         for mode in ([args.mode] if args.prover_pipe else ['all','tenth','adaptive']):
-            flat = sample(groups, mode, args.loss)
+            if args.field and mode=='tenth': continue
+            flat = sample(groups, mode, args.loss,args.field)
             batch = list(chunks(flat))
             distance = sum(haversine_m(a,b) for (s,a),(t,b) in zip(flat,flat[1:]) if s==t)
             info = dict(mode=mode, endSec=end, points=len(flat), proofs=len(batch),

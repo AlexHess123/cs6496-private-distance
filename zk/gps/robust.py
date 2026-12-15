@@ -95,11 +95,11 @@ def clean(points,stats,history):
         i=j
 
 
-def robust_trace(rows,times,accuracy,interval=0):
+def robust_trace(rows,times,accuracy,interval=0,field=False):
     if not len(rows)==len(times)==len(accuracy):
         raise ValueError('Mismatched input lengths')
     inspect_trace(rows,times)  # Validate the original clock before removing any samples.
-    stats=dict(accuracyReadings=sum(v is not None for v in accuracy),poorAccuracy=0,
+    stats=dict(longGaps=0,accuracyReadings=sum(v is not None for v in accuracy),poorAccuracy=0,
                duplicatesRemoved=0,outliersRemoved=0,burstPointsRemoved=0,
                windows=0,peakRollingMph=0,sustainedEdges=0)
     runs=[]
@@ -111,6 +111,9 @@ def robust_trace(rows,times,accuracy,interval=0):
             stats['poorAccuracy']+=1
             split=True
             continue
+        if field and not split and runs[-1][0]==seg and round(t*1000)-runs[-1][1][-1][0].ms>30000:
+            stats['longGaps']+=1
+            split=True
         if split or runs[-1][0]!=seg:
             runs.append((seg,[]))
             split=False
