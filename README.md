@@ -1,5 +1,7 @@
 # Privacy-Preserving GPS Distance Verification
 
+**Experimental branch** · [iPhone setup, measured runs, and remaining issues](FIELD.md) · [Original submission branch](https://github.com/AlexHess123/cs6496-private-distance/tree/main)
+
 CS 6496 final project — Alex Hess, University of Utah, Fall 2026.
 
 This research prototype proves that a supplied private GPS recording meets a distance goal without sending its raw coordinates to the verifier. It uses Circom and snarkjs Groth16 proofs, checked geographic conversion, salted commitments and linked 16-slot chunks.
@@ -48,4 +50,4 @@ Measurements use an Apple M3 Pro and three sequential trials per workload. Provi
 
 The repository includes synthetic/public GPX fixtures, public verification packets and aggregate personal-walk evidence. It excludes the personal GPX route, salts, private witnesses, private signing keys and ceremony secrets. Exact reproduction of the personal walk requires the withheld recording; replacement-recording instructions are provided.
 
-The report cites commit `f29e2f42099693becaeb2592e48f08f5803beb31` as the source/results snapshot. Later commits revise documentation and the report without changing the measured proof implementation. The repository includes a source manifest for the packaged artifacts; it is not an independent security attestation.
+The report cites commit `f29e2f42099693becaeb2592e48f08f5803beb31` as the source/results snapshot. The field branch adds a separate circuit and recorder after the original measurements. SOURCE_MANIFEST.json describes the original package on main, not this experimental branch. The repository includes a source manifest for the packaged artifacts; it is not an independent security attestation.
