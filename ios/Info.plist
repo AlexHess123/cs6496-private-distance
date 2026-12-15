@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plist version="1.0"><dict>
+<key>NSLocationWhenInUseUsageDescription</key><string>Record GPS during a walk or run you start.</string>
+<key>NSMotionUsageDescription</key><string>Compare step and motion readings with recorded movement.</string>
+<key>UIBackgroundModes</key><array><string>location</string></array>
+<key>UILaunchScreen</key><dict/>
+</dict></plist>

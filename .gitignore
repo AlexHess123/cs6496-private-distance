@@ -8,3 +8,12 @@ zk/gps/build/
 
 # Personal GPS recordings, salts, witnesses and local demo packets
 private-runkeeper/
+*.gpscapture
+*.wtns
+*.zkey
+*.ptau
+*.pem
+*.xcuserstate
+xcuserdata/
+DerivedData/
+field-private/
