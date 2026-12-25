@@ -1,4 +1,18 @@
 {
+  "name": "private-gps-distance",
+  "version": "0.1.0",
+  "description": "Prove a GPS recording meets a distance goal without revealing the route",
+  "private": true,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "npm run test:python && npm run verify && npm run test:packets && npm run test:waves",
+    "test:python": "python3 -m unittest discover -s tests",
+    "test:packets": "node zk/gps/packet-tests.mjs",
+    "test:waves": "node tests/wave-policy.mjs",
+    "verify": "node zk/gps/verify-packet.mjs verifier_bundle_gps/points100-packet.json verifier_bundle_gps/verification_key.json"
+  },
   "dependencies": {
     "circom2": "0.2.23",
     "circomlib": "2.0.5",
