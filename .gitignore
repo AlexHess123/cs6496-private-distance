@@ -8,3 +8,16 @@ zk/gps/build/
 
 # Personal GPS recordings, salts, witnesses and local demo packets
 private-runkeeper/
+*.gpscapture
+*.wtns
+*.zkey
+*.ptau
+*.pem
+*.xcuserstate
+xcuserdata/
+DerivedData/
+field-private/
+
+# Block GPX exports. The sample routes are already tracked; add new ones with git add -f
+*.gpx
+*.GPX

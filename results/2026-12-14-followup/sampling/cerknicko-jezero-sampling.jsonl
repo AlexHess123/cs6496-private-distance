@@ -1,0 +1,3 @@
+{"mode": "all", "endSec": 0, "points": 296, "proofs": 20, "lossM": 0.0, "lowerM": 4562.06}
+{"mode": "tenth", "endSec": 0, "points": 41, "proofs": 3, "lossM": 392.312, "lowerM": 4181.19}
+{"mode": "adaptive", "endSec": 0, "points": 105, "proofs": 7, "lossM": 7.995, "lowerM": 4562.65}

@@ -1,0 +1,4 @@
+{"accuracyReadings": 0, "poorAccuracy": 0, "duplicatesRemoved": 4, "outliersRemoved": 2, "burstPointsRemoved": 1, "windows": 44, "peakRollingMph": 7.74, "sustainedEdges": 0, "equalTimes": 0, "above25mph": 0, "review18to25mph": 1, "excludedCm": 0, "peakMph": 20.69, "points": 55}
+{"mode": "all", "endSec": 840.0, "points": 55, "proofs": 4, "lossM": 0.0, "lowerM": 1052.38}
+{"mode": "tenth", "endSec": 840.0, "points": 7, "proofs": 1, "lossM": 747.541, "lowerM": 306.97}
+{"mode": "adaptive", "endSec": 840.0, "points": 47, "proofs": 4, "lossM": 0.307, "lowerM": 1052.42}

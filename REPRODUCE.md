@@ -1,6 +1,6 @@
 # Reproduction guide
 
-Use the project root as the working directory. Python 3.10+ and Node 18+ are required; dependency versions are pinned. Node 24.22.3 was used for the December run. Default shell PATH on Alex's machine may not include Node; its absolute path is `/Users/alexhess/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node`.
+Use the project root as the working directory. Python 3.10+ and Node 18+ are required; dependency versions are pinned. Node 24.22.3 was used for the December run.
 
 ## Quick public verification (no private GPS inputs)
 

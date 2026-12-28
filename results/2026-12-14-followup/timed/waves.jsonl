@@ -1,0 +1,4 @@
+{"endSec":300,"proofs":2,"proveMs":6274,"batchMs":6824,"verified":true,"replayRejected":true}
+{"endSec":600,"proofs":2,"proveMs":5262,"batchMs":5732,"verified":true,"replayRejected":true}
+{"endSec":840,"proofs":2,"proveMs":4952,"batchMs":5411,"verified":true,"replayRejected":true}
+{"mode":"adaptive","timed":true,"seconds":300,"goalMet":true,"proofs":6,"totalMs":17967,"lastBatchMs":5411}

@@ -1,0 +1,5 @@
+clean 0.96 0.96
+jump 13.381 0.92
+duplicate 16.561 0.96
+poor_accuracy 43.217 13.381
+small_jitter 1.325 1.325
