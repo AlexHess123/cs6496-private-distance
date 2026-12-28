@@ -1,0 +1,4 @@
+{"equalTimes": 4, "above25mph": 2, "review18to25mph": 2, "excludedCm": 17436, "peakMph": 53.46, "points": 62}
+{"mode": "all", "endSec": 840.0, "points": 62, "proofs": 5, "lossM": 0.0, "lowerM": 1016.94}
+{"mode": "tenth", "endSec": 840.0, "points": 15, "proofs": 1, "lossM": 643.829, "lowerM": 375.21}
+{"mode": "adaptive", "endSec": 840.0, "points": 53, "proofs": 4, "lossM": 0.272, "lowerM": 1017.07}

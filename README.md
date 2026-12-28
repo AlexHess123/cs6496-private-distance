@@ -4,13 +4,17 @@ Prove that a GPS recording covers a distance goal, such as 5 km, without showing
 
 Sharing a run usually means sharing where you live and when you're out. This research prototype uses zero-knowledge proofs (Circom circuits with snarkjs Groth16) so that a verifier learns that the goal was met, but never receives the coordinates.
 
+![Left: a GPS route that stays with the athlete. Right: the goal, chunk count and hashes that the verifier receives, with the result "goal met".](docs/overview.svg)
+
+*Example values from the saved proof for a [public sample recording](samples/public/provenance.json). Only the longest section of its route is drawn, rotated to fit.*
+
 > **What it does not prove:** that the recording is genuine, or that a person ran it. The proof covers the arithmetic on whatever GPS data it is given. The keys come from a development setup and nothing here has had an independent security audit. See the [threat model](DESIGN.md).
 
 Alex Hess, University of Utah. Started as a CS 6496 final project, Fall 2026. [Read the report (PDF)](paper/CS6496-Workshop-Report-Alex-Hess.pdf).
 
 ## Try it
 
-You need Python 3.10+ and Node 18+.
+You need Python 3.10+ and Node 18+. If you use nvm, run `nvm use` first.
 
 ```sh
 git clone https://github.com/AlexHess123/cs6496-private-distance.git
@@ -44,7 +48,7 @@ Apple M3 Pro, three sequential trials each. Proving times exclude setup, initial
 
 The walk measured 1,194.04 m from its recorded points, and the prover credited 1,191.30 m. Neither is an independently measured distance. All 27 walk tests gave the expected outcome, including one that accepts a replayed proof before its approval expires: that pipeline has no complete replay protection.
 
-Raw data: [baseline](results/2026-12-01/), [sampling and 2,000 points](results/2026-12-03/), [walk](results/2026-12-08-walk/).
+Raw data: [baseline](results/2026-12-01/), [sampling and 2,000 points](results/2026-12-03/), [walk](results/2026-12-08-walk/), [follow-up measurements](results/2026-12-14-followup/).
 
 ## Since the report
 
@@ -77,3 +81,7 @@ The stricter 30-second gap rule credits only about 886 m of the same walk, so it
 My walk's GPS route, salts, witnesses and private keys are not in this repository. The GPX files here are synthetic or public.
 
 The report's code and results are at commit [`f29e2f4`](https://github.com/AlexHess123/cs6496-private-distance/tree/f29e2f42099693becaeb2592e48f08f5803beb31). `SOURCE_MANIFEST.json` lists file hashes for the submitted package and does not match files changed since.
+
+## License
+
+Copyright © 2026 Alex Hess. The project's code is licensed under [GPL-3.0](LICENSE). Two bundled third-party files keep their own licenses: `samples/public/cerknicko-jezero.gpx` ([Apache 2.0](samples/public/LICENSE-gpxpy.txt)), along with the sampled copies made from it, and `paper/IEEEtran.cls` (LaTeX Project Public License).
