@@ -1,6 +1,8 @@
-# Private GPS Distance Verification
+# Trail Cloak
 
-Prove that a GPS recording covers a distance goal, such as 5 km, without showing anyone the route.
+**Prove your distance, not your route.**
+
+Trail Cloak proves that a GPS recording covers a distance goal, such as 5 km, without showing anyone the route.
 
 Sharing a run usually means sharing where you live and when you're out. This research prototype uses zero-knowledge proofs (Circom circuits with snarkjs Groth16) so that a verifier learns that the goal was met, but never receives the coordinates.
 
@@ -17,8 +19,8 @@ Alex Hess, University of Utah. Started as a CS 6496 final project, Fall 2026. [R
 You need Python 3.10+ and Node 18+. If you use nvm, run `nvm use` first.
 
 ```sh
-git clone https://github.com/AlexHess123/cs6496-private-distance.git
-cd cs6496-private-distance
+git clone https://github.com/AlexHess123/trail-cloak.git
+cd trail-cloak
 npm ci --ignore-scripts
 npm run verify   # check a saved proof packet
 npm test         # Python tests, packet tampering tests, wave-policy checks
@@ -80,7 +82,7 @@ The stricter 30-second gap rule credits only about 886 m of the same walk, so it
 
 My walk's GPS route, salts, witnesses and private keys are not in this repository. The GPX files here are synthetic or public.
 
-The report's code and results are at commit [`f29e2f4`](https://github.com/AlexHess123/cs6496-private-distance/tree/f29e2f42099693becaeb2592e48f08f5803beb31). `SOURCE_MANIFEST.json` lists file hashes for the submitted package and does not match files changed since.
+The report's code and results are at commit [`f29e2f4`](https://github.com/AlexHess123/trail-cloak/tree/f29e2f42099693becaeb2592e48f08f5803beb31). `SOURCE_MANIFEST.json` lists file hashes for the submitted package and does not match files changed since.
 
 ## License
 

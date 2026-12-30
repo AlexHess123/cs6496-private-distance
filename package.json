@@ -1,5 +1,5 @@
 {
-  "name": "private-gps-distance",
+  "name": "trail-cloak",
   "version": "0.1.0",
   "description": "Prove a GPS recording meets a distance goal without revealing the route",
   "license": "GPL-3.0-only",
