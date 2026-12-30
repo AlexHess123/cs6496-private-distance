@@ -1,1 +1,4 @@
 *.csv -text
+
+# Keep the report and LaTeX class out of the language bar
+paper/** linguist-documentation
